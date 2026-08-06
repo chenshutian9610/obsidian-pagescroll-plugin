@@ -1,0 +1,71 @@
+/*
+ * Page Scroll -- buttons anchored to the active editor pane.
+ *
+ * All offsets are custom properties declared on the overlay with a single
+ * class selector, so a user CSS snippet can override them with an identical
+ * selector and win on load order. Keep them out of inline styles in main.ts:
+ * inline custom properties outrank every snippet selector.
+ */
+
+.triski-pagescroll-overlay {
+  --triski-pagescroll-right: 18px;
+  --triski-pagescroll-bottom-top: 16%;
+  --triski-pagescroll-bottom-up: 12%;
+  --triski-pagescroll-bottom-down: 8%;
+  --triski-pagescroll-bottom-bottom: 4%;
+}
+
+.triski-pagescroll-overlay.mod-mobile {
+  --triski-pagescroll-right: 24px;
+  --triski-pagescroll-bottom-top: 64%;
+  --triski-pagescroll-bottom-up: 56%;
+  --triski-pagescroll-bottom-down: 48%;
+  --triski-pagescroll-bottom-bottom: 40%;
+}
+
+/* Applied to the host pane only when it has no positioning context of its own. */
+.triski-pagescroll-host {
+  position: relative;
+}
+
+/*
+ * Fills the pane but is click-through, so only the buttons themselves are
+ * interactive and the editor underneath behaves normally.
+ */
+.triski-pagescroll-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.triski-pagescroll-btn {
+  position: absolute;
+  right: var(--triski-pagescroll-right);
+  pointer-events: auto;
+  width: 27px;
+  background-color: transparent;
+  border-color: black;
+}
+
+/*
+ * `right` is in pixels rather than a percentage on purpose: a percentage of a
+ * narrow split pane collapses to a few pixels and parks the buttons on top of
+ * the editor's own scrollbar. `bottom` stays proportional so the vertical
+ * spread still scales with pane height, matching the original look.
+ */
+#topTriskiPageBtn {
+  bottom: var(--triski-pagescroll-bottom-top);
+}
+
+#upTriskiPageBtn {
+  bottom: var(--triski-pagescroll-bottom-up);
+}
+
+#downTriskiPageBtn {
+  bottom: var(--triski-pagescroll-bottom-down);
+}
+
+#bottomTriskiPageBtn {
+  bottom: var(--triski-pagescroll-bottom-bottom);
+}
