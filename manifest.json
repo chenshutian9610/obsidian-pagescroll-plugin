@@ -1,10 +1,10 @@
 {
 	"id": "page-scroll",
 	"name": "Page Scroll",
-	"version": "1.0.1",
-	"minAppVersion": "0.15.0",
-	"description": "Page Up|Down|Top|Bottom",
-	"author": "triski",
-	"authorUrl": "https://github.com/chenshutian9610",
+	"version": "1.1.0",
+	"minAppVersion": "1.0.0",
+	"description": "Page Up|Down|Top|Bottom buttons, anchored to the active editor pane",
+	"author": "triski, forked by nowell-morris",
+	"authorUrl": "https://github.com/nowell-morris/obsidian-pagescroll-plugin",
 	"isDesktopOnly": false
 }
