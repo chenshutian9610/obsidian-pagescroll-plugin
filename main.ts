@@ -102,7 +102,7 @@ export default class PageScrollPlugin extends Plugin {
     if (!document.getElementById(buttonId)) {
       let button = document.createElement("button");
       button.id = buttonId;
-      button.style = `position: absolute; bottom: ${offsetBottom}%; right: ${offsetRight}%; background-color: transparent; width: 27px; border-color: black;`;
+      button.style = `position: fixed; bottom: ${offsetBottom}%; right: ${offsetRight}%; background-color: transparent; width: 27px; border-color: black; z-index: 99999;`;
       button.onclick = () => self.scroll(mode);
 	    button.setText(name);
       document.body.appendChild(button);
